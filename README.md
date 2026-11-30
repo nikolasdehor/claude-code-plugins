@@ -47,12 +47,12 @@ That's it. Hooks are auto-wired, no manual configuration needed.
 
 | Plugin | Description | Templates | Version |
 |--------|-------------|-----------|---------|
-| [security-suite](./plugins/security-suite/) | OWASP auditing, cyber-defense pipeline, 13 protective hooks | 29 | 1.0.0 |
+| [security-suite](./plugins/security-suite/) | OWASP auditing, cyber-defense pipeline, 11 auto-wired hooks | 29 | 1.0.0 |
 | [devops-pipeline](./plugins/devops-pipeline/) | CI/CD, git worktrees, deploy automation, GitHub Actions | 50+ | 1.0.0 |
 | [release-automation](./plugins/release-automation/) | Changelog, release notes (3 formats), social content | 20+ | 1.0.0 |
 | [code-quality](./plugins/code-quality/) | SOLID refactoring, TDD, GoF patterns, 6 review agents | 30 | 1.0.0 |
 | [pr-workflow](./plugins/pr-workflow/) | Planning gates, PR/issue triage, handoffs | 23 | 1.0.0 |
-| [session-tools](./plugins/session-tools/) | ccboard monitoring, voice refinement, 11 session hooks | 40+ | 1.0.0 |
+| [session-tools](./plugins/session-tools/) | ccboard monitoring, voice refinement, 7 session hooks | 40+ | 1.0.0 |
 | [ai-methodology](./plugins/ai-methodology/) | Scaffolding, 6-stage talk pipeline, context-engineering | 45+ | 1.0.0 |
 | [session-summary](./plugins/session-summary/) | Session analytics dashboard, 15 configurable sections | 1 | 3.0.0 |
 
@@ -66,7 +66,7 @@ Security auditing pipeline with OWASP checks, vulnerability scanning, and a 4-ag
 
 **Agents**: security-auditor, security-patcher, anomaly-detector, log-ingestor, risk-classifier, threat-reporter
 
-**Hooks (13)**: secrets scanner, prompt injection detector, dangerous actions blocker, sandbox validation, repo integrity scanner, MCP config integrity, security gate, and more
+**Hooks (11 wired)**: secrets scanner, dangerous actions blocker, sandbox validation, MCP config integrity, security gate, Unicode scanner, and more. The prompt injection detector, repo integrity scanner and Git secrets hook are [manual installs](./plugins/security-suite/README.md#manual-installation)
 
 ---
 
@@ -76,7 +76,7 @@ CI/CD automation with git worktree isolation, full deploy pipeline, canary monit
 
 **Skills** (slash-invocable): `/ci-all`, `/ci-pipeline`, `/ci-status`, `/ci-tests`, `/canary`, `/land-and-deploy`, `/ship`, `/git-worktree`, `/commit`
 
-**Hooks (8)**: auto-format (bash + PowerShell), test-on-change, typecheck-on-save, pre-commit-evaluator, auto-checkpoint, notification, setup-init
+**Hooks (7 wired)**: auto-format, test-on-change, typecheck-on-save, auto-checkpoint, auto-rename-session, notification, setup-init. `pre-commit-evaluator` is a [manual Git hook](./plugins/devops-pipeline/README.md#manual-installation)
 
 ---
 
@@ -118,7 +118,7 @@ Session productivity toolkit: cost/token monitoring dashboard (ccboard), voice m
 
 **Skills**: ccboard (TUI/Web dashboard), voice-refine, token-audit, mcp-integration-reference
 
-**Hooks (11)**: session-summary, RTK auto-wrapper, smart-suggest, identity-reinjection, learning-capture, and more
+**Hooks (7 wired)**: session-summary, identity-reinjection, learning-capture, and more. `rtk-auto-wrapper`, `smart-suggest` and `tts-selective` are [manual installs](./plugins/session-tools/README.md#manual-installation)
 
 ---
 

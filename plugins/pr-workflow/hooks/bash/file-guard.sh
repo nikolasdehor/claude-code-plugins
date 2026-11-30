@@ -95,8 +95,9 @@ is_protected() {
 detect_bypass() {
     local file="$1"
 
-    # Check for variable expansion patterns
-    if [[ "$file" =~ \$\{?[A-Za-z_][A-Za-z0-9_]*\}? ]]; then
+    # Check for variable expansion patterns: ${VAR} anywhere, or a path that starts
+    # with $VAR. A "$" inside a path is a legal file name (users.$userId.tsx).
+    if [[ "$file" =~ \$\{ || "$file" =~ ^\$[A-Za-z_] ]]; then
         return 0
     fi
 

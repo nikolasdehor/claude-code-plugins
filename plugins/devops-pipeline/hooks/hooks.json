@@ -1,22 +1,11 @@
 {
   "hooks": {
-    "SessionStart": [
+    "Setup": [
       {
         "hooks": [
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/setup-init.sh\""
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/pre-commit-evaluator.sh\""
           }
         ]
       }
@@ -46,10 +35,17 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/auto-checkpoint.sh\""
-          },
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/auto-rename-session.sh\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/auto-rename-session.sh\"",
+            "timeout": 30
           }
         ]
       }

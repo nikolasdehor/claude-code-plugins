@@ -10,6 +10,15 @@ PR and issue lifecycle for Claude Code: structured planning (CEO + Eng gates), P
 
 **Hooks (2)**: file-guard, velocity-governor
 
+## Hooks
+
+| Hook | Event | Matcher | Effect |
+|------|-------|---------|--------|
+| `file-guard.sh` | PreToolUse | `Read\|Write\|Edit` | Blocks protected files (`.env`, keys, `.agentignore` entries) and paths with `${...}`, `$(...)`, backticks or a leading `$VAR`. It does not inspect Bash commands |
+| `velocity-governor.sh` | PreToolUse | `*` | Never blocks. Counts 500 estimated tokens per call and sleeps until the 60 s window ends above `CLAUDE_VELOCITY_MAX_TPM` (default 50000, about 100 calls per minute) |
+
+Both require `jq`. Without it, `file-guard.sh` fails with a non-blocking error and the file access goes ahead.
+
 ## Install
 
 ```bash

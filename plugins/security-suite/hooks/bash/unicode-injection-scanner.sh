@@ -101,7 +101,9 @@ has_match_bytes() {
 # U+200C Zero Width Non-Joiner
 # U+200D Zero Width Joiner
 # U+FEFF Byte Order Mark (when not at start)
-if has_match '[\x{200B}-\x{200D}\x{FEFF}]'; then
+# Two legitimate uses are let through: a BOM as the very first character, and a
+# zero-width joiner between emoji (as in a composed "man technologist" emoji)
+if has_match '[\x{200B}\x{200C}]|(?<!\A)\x{FEFF}|(?<![\p{So}\x{FE0F}\x{1F3FB}-\x{1F3FF}])\x{200D}|\x{200D}(?!\p{So})'; then
     echo "BLOCKED: Zero-width characters detected (U+200B-U+200D or BOM). These can hide malicious instructions." >&2
     exit 2
 fi

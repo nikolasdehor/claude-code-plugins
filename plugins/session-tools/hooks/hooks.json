@@ -1,17 +1,18 @@
 {
   "hooks": {
-    "PreToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/rtk-baseline.sh\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/rtk-baseline.sh\"",
+            "timeout": 5
           }
         ]
-      },
+      }
+    ],
+    "UserPromptSubmit": [
       {
-        "matcher": ".*",
         "hooks": [
           {
             "type": "command",
@@ -22,24 +23,10 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/smart-suggest.sh\""
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/rtk-auto-wrapper.sh\""
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/learning-capture.sh\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/session-logger.sh\""
           }
         ]
       }
@@ -59,19 +46,23 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/session-summary.sh\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/learning-capture.sh\""
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/session-summary.sh\"",
+            "timeout": 15
           },
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/session-logger.sh\""
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/auto-rename-session.sh\""
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/tts-selective.sh\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/bash/auto-rename-session.sh\"",
+            "timeout": 30
           }
         ]
       }

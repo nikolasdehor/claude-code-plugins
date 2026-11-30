@@ -61,22 +61,28 @@ if echo "$CONTENT" | grep -qE '(sk-[a-zA-Z0-9]{20,}|sk-ant-[a-zA-Z0-9]{20,}|ghp_
 fi
 
 # ── PATTERN 2: SQL injection via string interpolation ─────────────────────────
-# Detect template literals or string concat in SQL context
-if echo "$CONTENT" | grep -qiE '(SELECT|INSERT|UPDATE|DELETE|DROP).{0,60}(\$\{|'"'"'\s*\+\s*|"\s*\+\s*)'; then
+# Detect template literals or string concat on a line shaped like a SQL statement.
+# A keyword alone is not enough: it matched updateUser, selectedClass and "Delete ${name}?"
+SQL_SHAPE='(^|[^A-Za-z0-9_])(SELECT[[:space:]].*[[:space:]]FROM|INSERT[[:space:]]+INTO|UPDATE[[:space:]].*[[:space:]]SET|DELETE[[:space:]]+FROM|DROP[[:space:]]+(TABLE|DATABASE))([^A-Za-z0-9_]|$)'
+if echo "$CONTENT" | grep -iE "$SQL_SHAPE" | grep -qE '(\$\{|'"'"'\s*\+\s*|"\s*\+\s*)'; then
     echo "SECURITY-GATE: Potential SQL injection pattern in $FILE_PATH" >&2
     echo "Use parameterized queries: db.query('SELECT * WHERE id = \$1', [id])" >&2
     exit 2
 fi
 
 # ── PATTERN 3: XSS via innerHTML / document.write ────────────────────────────
-if echo "$CONTENT" | grep -qE '\.innerHTML\s*=\s*[^"'"'"'`]|document\.write\s*\('; then
+# [:space:] is excluded from the value class, otherwise \s* backtracks and any
+# space before a string literal matches
+if echo "$CONTENT" | grep -qE '\.innerHTML\s*=\s*[^"'"'"'`[:space:]]|document\.write\s*\('; then
     echo "SECURITY-GATE: Potential XSS pattern in $FILE_PATH" >&2
     echo "Use textContent instead of innerHTML, or sanitize input with DOMPurify." >&2
     exit 2
 fi
 
 # ── PATTERN 4: eval() with dynamic content ───────────────────────────────────
-if echo "$CONTENT" | grep -qE 'eval\s*\(\s*[^"'"'"'`]|new\s+Function\s*\(\s*[^"'"'"'`]'; then
+# eval must not be the tail of another name (retrieval), and an empty call such
+# as model.eval() carries nothing dynamic
+if echo "$CONTENT" | grep -qE '(^|[^A-Za-z0-9_])eval\s*\(\s*[^"'"'"'`)[:space:]]|new\s+Function\s*\(\s*[^"'"'"'`)[:space:]]'; then
     echo "SECURITY-GATE: eval() or new Function() with dynamic content in $FILE_PATH" >&2
     echo "Avoid eval() with user input. Use JSON.parse() for data, or refactor logic." >&2
     exit 2
@@ -90,7 +96,9 @@ if echo "$CONTENT" | grep -qiE '(md5|sha1|sha256)\s*\(.*password|hashlib\.(md5|s
 fi
 
 # ── PATTERN 6: Command injection via exec/shell ───────────────────────────────
-if echo "$CONTENT" | grep -qE '(exec|shell_exec|system|popen|subprocess\.call)\s*\([^"'"'"'`].*(\$\{|'"'"'\s*\+|"\s*\+)'; then
+# The search stops at the first ")", so that interpolation later on the line does
+# not count (re.exec(line) followed by a template literal)
+if echo "$CONTENT" | grep -qE '(exec|shell_exec|system|popen|subprocess\.call)\s*\([^"'"'"'`)][^)]*(\$\{|'"'"'\s*\+|"\s*\+)'; then
     echo "SECURITY-GATE: Potential command injection in $FILE_PATH" >&2
     echo "Use parameterized subprocess calls, never interpolate user input into shell commands." >&2
     exit 2

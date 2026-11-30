@@ -34,7 +34,14 @@ claude plugin marketplace add FlorianBruniaux/claude-code-plugins
 claude plugin install session-summary@florian-claude-tools
 ```
 
-Done. Hooks are auto-wired for `SessionStart` (RTK baseline) and `SessionEnd` (summary display).
+Done. Hooks are auto-wired.
+
+| Hook | Event | Matcher | Timeout |
+|------|-------|---------|---------|
+| `rtk-baseline.sh` | SessionStart | all | 5 s |
+| `session-summary.sh` | SessionEnd | all | 15 s |
+
+SessionEnd hooks share a 1.5 s budget by default, and the [hooks reference](https://code.claude.com/docs/en/hooks#sessionend) states that timeouts set on plugin hooks do not raise it. If the summary is cut off, start Claude Code with `CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS=15000`.
 
 ### Manual Installation
 

@@ -167,9 +167,10 @@ $CONTEXT"
 
 if command -v claude &>/dev/null; then
     # CLAUDECODE is unset to prevent the subprocess from inheriting hook context,
-    # which could cause unexpected behaviour or infinite loops.
+    # which could cause unexpected behaviour or infinite loops. The child session
+    # would run this hook again when it ends, so the hook is disabled there.
     TITLE=$(printf '%s' "$PROMPT" \
-        | env -u CLAUDECODE timeout 12 claude -p --model claude-haiku-5-5 2>/dev/null \
+        | env -u CLAUDECODE SESSION_AUTORENAME=0 timeout 12 claude -p --model claude-haiku-5-5 2>/dev/null \
         | head -1 \
         | tr '[:upper:]' '[:lower:]' \
         | sed 's/[^a-z0-9 ]//g' \

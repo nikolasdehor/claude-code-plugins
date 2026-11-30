@@ -17,7 +17,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/session-summary.sh"
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/session-summary.sh",
+            "timeout": 15
           }
         ]
       }

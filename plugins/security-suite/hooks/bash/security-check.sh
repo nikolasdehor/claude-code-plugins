@@ -40,9 +40,10 @@ if [[ "$TOOL" == "Bash" ]]; then
     done
 
     # Check for hardcoded credentials in common formats
-    # API keys (typically long alphanumeric strings)
-    if echo "$COMMAND" | grep -qE "(sk-[a-zA-Z0-9]{20,}|pk_[a-zA-Z0-9]{20,}|[a-f0-9]{32,})"; then
-        echo "Blocked: potential API key or hash detected in command" >&2
+    # API keys, by provider prefix. A bare hex run is not matched: it blocked every
+    # command carrying a full git SHA or an image digest.
+    if echo "$COMMAND" | grep -qE "(sk-[a-zA-Z0-9]{20,}|pk_[a-zA-Z0-9]{20,})"; then
+        echo "Blocked: potential API key detected in command" >&2
         exit 2
     fi
 fi

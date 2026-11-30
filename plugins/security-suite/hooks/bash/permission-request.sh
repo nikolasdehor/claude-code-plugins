@@ -39,7 +39,7 @@ LOG_ENTRY=$(jq -n \
 echo "$LOG_ENTRY" >> "$LOG_DIR/permissions-$(date +%Y-%m-%d).jsonl"
 
 # Example: auto-deny file writes inside a production directory
-if [[ "$TOOL_NAME" == "Write" || "$TOOL_NAME" == "Edit" ]] && [[ "${FILE_PATH:-$CWD}" == *"/production"* ]]; then
+if [[ "$TOOL_NAME" == "Write" || "$TOOL_NAME" == "Edit" ]] && [[ "${FILE_PATH:-$CWD/}" == *"/production/"* ]]; then
     jq -n '{
       hookSpecificOutput: {
         hookEventName: "PermissionRequest",

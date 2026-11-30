@@ -10,6 +10,14 @@ Code quality pipeline for Claude Code: SOLID refactoring, TDD workflow, GoF desi
 
 **Hooks (3)**: output-validator, governance-enforcement-hook, validate-changes
 
+## Hooks
+
+| Hook | Event | Matcher | Effect |
+|------|-------|---------|--------|
+| `governance-enforcement-hook.sh` | SessionStart | `startup` | Checks project settings and the MCP registry, warns only |
+| `validate-changes.sh` | PreToolUse | `Bash` | Warns about unstaged files on `git commit`, never blocks |
+| `output-validator.sh` | PostToolUse | `Write\|Edit` | Warns about placeholders and secret-like content. The script also handles Bash output, not wired here to limit warnings |
+
 ## Install
 
 ```bash

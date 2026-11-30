@@ -18,7 +18,7 @@
     {
       "name": "security-suite",
       "source": "./plugins/security-suite",
-      "description": "Security auditing pipeline — OWASP checks, vulnerability scanning, threat detection, cyber-defense multi-agent pipeline, and 13 protective hooks",
+      "description": "Security auditing pipeline — OWASP checks, vulnerability scanning, threat detection, cyber-defense multi-agent pipeline, and 11 auto-wired hooks",
       "author": { "name": "Florian Bruniaux" },
       "keywords": ["security", "owasp", "audit", "threat", "vulnerability", "hooks"],
       "category": "security",
@@ -63,7 +63,7 @@
     {
       "name": "session-tools",
       "source": "./plugins/session-tools",
-      "description": "Session productivity — cost/token monitoring (ccboard), voice refinement, context catchup, MCP integration templates, and 11 session hooks",
+      "description": "Session productivity — cost/token monitoring (ccboard), voice refinement, context catchup, MCP integration templates, and 7 session hooks",
       "author": { "name": "Florian Bruniaux" },
       "keywords": ["session", "monitoring", "cost", "mcp", "voice", "hooks"],
       "category": "productivity",
