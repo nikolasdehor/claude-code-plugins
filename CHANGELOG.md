@@ -4,6 +4,11 @@ All notable changes to claude-code-plugins are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Resync with the guide examples at `9eb07932` (guide #135)**: 59 plugin files that matched the previous guide version are replaced by the audited one. Several deletion, merge and revert steps now require approval or fail closed, several scans report a failed run instead of a clean result, secret scans print locations only, and the example MCP config pins its packages and drops the archived Postgres server. **Behavior change:** `eval-hooks` and `rtk-optimizer` (ai-methodology 1.4.0) and `smart-explore` (code-quality 1.3.0) are now manual-only. Other bumps: devops-pipeline 1.1.2, pr-workflow 1.1.2, release-automation 1.1.2, security-suite 1.2.2, session-tools 1.2.1. No skill was run in a live Claude Code session; the open limits are listed in the guide changelog.
+- **session-summary 3.1.2**: the `SessionStart` hook timeout was written as 5000, read as seconds; it is now 5.
+
 ### Security
 
 - **security-suite 1.1.2 and code-quality 1.1.2: private key patterns never matched on macOS**: `pre-commit-secrets.sh`, `output-secrets-scanner.sh` (security-suite) and `output-validator.sh` (code-quality) passed patterns starting with `-----` to `grep` without `-e`; BSD grep read them as options, exited 2, and the error was hidden. Synced from the guide (#99): patterns go through `-e`, a grep error above exit 1 now blocks the commit or warns instead of passing as "no secret". The Discord token class `[A-Za-z0-9-_]`, an invalid range for BSD grep, is now `[A-Za-z0-9_-]`, so the scanner no longer reports an incomplete scan on every output. `output-validator.sh` keeps the portable `#!/usr/bin/env bash` shebang. Checked on macOS: private key flagged by all three hooks, staged key blocked, clean output silent.
